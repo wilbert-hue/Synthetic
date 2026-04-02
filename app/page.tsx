@@ -216,6 +216,10 @@ export default function DashboardPage() {
           <GlobalKPICards />
         </div>
 
+        {/* Disclaimer */}
+        <div className="mb-6 px-4 py-3 bg-yellow-50 border border-yellow-300 rounded-md text-sm text-yellow-800">
+          <strong>NOTE:</strong> All the data in the dashboard is dummy data. No real-world data is related to this.
+        </div>
 
         <div className="grid grid-cols-12 gap-6">
           {/* Sidebar - Enhanced Filter Panel */}
