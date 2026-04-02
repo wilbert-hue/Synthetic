@@ -879,9 +879,9 @@ async function processSegmentTypeAsync(
               }
             })
 
-            // Check for B2B/B2C
+            // Check for B2B/B2C (only when B2B/B2C are containers with children, not leaf segments)
             const level1 = segmentPath[0] || ''
-            if (level1 === 'B2B' || level1 === 'B2C') {
+            if ((level1 === 'B2B' || level1 === 'B2C') && segmentPath.length > 1) {
               const segment = segmentPath[segmentPath.length - 1] || ''
               if (segment && segment.trim() !== '') {
                 if (level1 === 'B2B') {
@@ -1472,7 +1472,7 @@ export async function processJsonDataAsync(
     
     // Build metadata
     const metadata: Metadata = {
-      market_name: 'Normothermic Machine Perfusion Market',
+      market_name: 'Synthetic Menthol Market',
       market_type: 'Market Analysis',
       industry: 'Healthcare & Pharmaceuticals',
       years: allYears,

@@ -432,15 +432,16 @@ export function filterData(
       return false
     }
     
-    // 4. Business type filter - only apply if the record actually has B2B/B2C in its hierarchy
-    let businessTypeMatch = true
-    const recordBusinessType = record.segment_hierarchy?.level_1
-    if (recordBusinessType === 'B2B' || recordBusinessType === 'B2C') {
-      businessTypeMatch = recordBusinessType === filters.businessType
-    }
-    
-    if (!businessTypeMatch) {
-      return false
+    // 4. Business type filter - only apply when business type is actively set
+    // This prevents filtering out segments named "B2B" that are regular segments
+    // (e.g., "B2B" under "By Distribution Channel") vs actual B2B/B2C segmentation containers
+    if (filters.businessType) {
+      const recordBusinessType = record.segment_hierarchy?.level_1
+      if (recordBusinessType === 'B2B' || recordBusinessType === 'B2C') {
+        if (recordBusinessType !== filters.businessType) {
+          return false
+        }
+      }
     }
     
     // 5. Segment filter - handle both advancedSegments and regular segments

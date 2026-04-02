@@ -14,41 +14,67 @@ const regions = {
 };
 
 // New segment definitions with market share splits (proportions within each segment type)
+// Menthol market segments
 const segmentTypes = {
-  "By Type": {
-    "Sub-Normothermic Perfusion (20–34°C)": 0.55,
-    "Warm or Normothermic Perfusion (35–37°C)": 0.45
+  "By Product Grade": {
+    "Pharmaceutical Grade": 0.55,
+    "Food Grade": 0.45
   },
-  "By Organ Type": {
-    "Liver": 0.35,
-    "Heart": 0.22,
-    "Lung": 0.18,
-    "Kidney": 0.15,
-    "Others (Pancreas, Small bowel / Intestine, Composite Tissues / Limb Perfusion (emerging use cases))": 0.10
+  "By Product Type": {
+    "L-Menthol": 0.40,
+    "DL-Menthol": 0.22,
+    "Isomenthol": 0.15,
+    "Neomenthol": 0.13,
+    "Other Menthol Isomers": 0.10
   },
-  "Application / Use Case": {
-    "Organ Preservation": 0.30,
-    "Viability Assessment": 0.25,
-    "Physiologic Transport": 0.20,
-    "Reconditioning Marginal Organs": 0.15,
-    "Others (Research Use / Protocol development)": 0.10
+  "By Source": {
+    "Petrochemical-based": 0.35,
+    "Turpentine-based": 0.40,
+    "Bio-synthetic / Fermentation-assisted": 0.25
+  },
+  "By Form": {
+    "Crystals": 0.50,
+    "Granules / Flakes": 0.30,
+    "Liquid / Melt": 0.20
   },
   "By End User": {
-    "Hospitals & Clinics": 0.40,
-    "Specialty Clinic/Centers": 0.25,
-    "Transplant Centers": 0.25,
-    "Others (Research Institutes/Centers, Organ Procurement Organizations, etc.)": 0.10
+    "Pharmaceutical Companies": 0.30,
+    "FMCG Companies": 0.25,
+    "Cosmetic & Personal Care Manufacturers": 0.20,
+    "Food & Beverage Manufacturers": 0.15,
+    "Flavor & Fragrance Companies": 0.10
+  },
+  "By Distribution Channel": {
+    "B2B": 0.40,
+    "Online": 0.25,
+    "Offline": 0.35
   }
 };
 
-// Regional base values (USD Million) for 2021 - total market per region
-// Global Normothermic Machine Perfusion market ~$300M in 2021, growing ~12% CAGR
+// Sub-segments for hierarchical segment types (children with share of parent)
+const subSegments = {
+  "By Distribution Channel": {
+    "Online": {
+      "Company/Brand-owned Websites": 0.45,
+      "Third-party E-commerce Platforms": 0.55
+    },
+    "Offline": {
+      "Speciality Chemical Stores": 0.30,
+      "Raw Materials Suppliers": 0.30,
+      "Wholesale Chemical Markets": 0.25,
+      "Others": 0.15
+    }
+  }
+};
+
+// Regional base values (USD Million) for 2021 - total menthol market per region
+// Global Menthol market ~$300M in 2021, growing ~12% CAGR
 const regionBaseValues = {
-  "North America": 120,
-  "Europe": 90,
-  "Asia Pacific": 50,
-  "Latin America": 20,
-  "Middle East & Africa": 15
+  "North America": 75,
+  "Europe": 65,
+  "Asia Pacific": 110,
+  "Latin America": 30,
+  "Middle East & Africa": 20
 };
 
 // Country share within region (must sum to ~1.0)
@@ -71,29 +97,54 @@ const regionGrowthRates = {
 
 // Segment-specific growth multipliers (relative to regional base CAGR)
 const segmentGrowthMultipliers = {
-  "By Type": {
-    "Sub-Normothermic Perfusion (20–34°C)": 0.95,
-    "Warm or Normothermic Perfusion (35–37°C)": 1.07
+  "By Product Grade": {
+    "Pharmaceutical Grade": 1.08,
+    "Food Grade": 0.93
   },
-  "By Organ Type": {
-    "Liver": 1.08,
-    "Heart": 1.05,
-    "Lung": 1.12,
-    "Kidney": 0.95,
-    "Others (Pancreas, Small bowel / Intestine, Composite Tissues / Limb Perfusion (emerging use cases))": 1.20
+  "By Product Type": {
+    "L-Menthol": 1.05,
+    "DL-Menthol": 0.95,
+    "Isomenthol": 1.10,
+    "Neomenthol": 1.02,
+    "Other Menthol Isomers": 0.90
   },
-  "Application / Use Case": {
-    "Organ Preservation": 0.92,
-    "Viability Assessment": 1.15,
-    "Physiologic Transport": 1.05,
-    "Reconditioning Marginal Organs": 1.18,
-    "Others (Research Use / Protocol development)": 1.10
+  "By Source": {
+    "Petrochemical-based": 0.88,
+    "Turpentine-based": 0.95,
+    "Bio-synthetic / Fermentation-assisted": 1.25
+  },
+  "By Form": {
+    "Crystals": 0.97,
+    "Granules / Flakes": 1.05,
+    "Liquid / Melt": 1.12
   },
   "By End User": {
-    "Hospitals & Clinics": 0.98,
-    "Specialty Clinic/Centers": 1.10,
-    "Transplant Centers": 1.08,
-    "Others (Research Institutes/Centers, Organ Procurement Organizations, etc.)": 1.05
+    "Pharmaceutical Companies": 1.10,
+    "FMCG Companies": 1.05,
+    "Cosmetic & Personal Care Manufacturers": 1.15,
+    "Food & Beverage Manufacturers": 0.95,
+    "Flavor & Fragrance Companies": 1.00
+  },
+  "By Distribution Channel": {
+    "B2B": 0.92,
+    "Online": 1.20,
+    "Offline": 0.95
+  }
+};
+
+// Sub-segment growth multipliers (relative to parent segment growth)
+const subSegmentGrowthMultipliers = {
+  "By Distribution Channel": {
+    "Online": {
+      "Company/Brand-owned Websites": 1.10,
+      "Third-party E-commerce Platforms": 1.15
+    },
+    "Offline": {
+      "Speciality Chemical Stores": 0.95,
+      "Raw Materials Suppliers": 1.00,
+      "Wholesale Chemical Markets": 0.92,
+      "Others": 1.05
+    }
   }
 };
 
@@ -134,27 +185,48 @@ function generateData(isVolume) {
   const roundFn = isVolume ? roundToInt : roundTo1;
   const multiplier = isVolume ? volumePerMillionUSD : 1;
 
+  // Helper to generate segment data for a geography (region or country)
+  function generateSegmentData(geoBase, geoGrowth) {
+    const geoData = {};
+    for (const [segType, segments] of Object.entries(segmentTypes)) {
+      geoData[segType] = {};
+      for (const [segName, share] of Object.entries(segments)) {
+        const segGrowth = geoGrowth * segmentGrowthMultipliers[segType][segName];
+        const segBase = geoBase * share;
+        const shareVariation = 1 + (seededRandom() - 0.5) * 0.1;
+        geoData[segType][segName] = generateTimeSeries(segBase * shareVariation, segGrowth, roundFn);
+
+        // Generate sub-segments if they exist
+        // Keep parent-level aggregated data AND add children alongside it
+        if (subSegments[segType] && subSegments[segType][segName]) {
+          const parentTimeSeries = geoData[segType][segName]; // Already generated above
+          // Convert parent to an aggregation node: keep year data + add _aggregated flag + add children
+          const parentNode = { ...parentTimeSeries, _aggregated: true };
+          for (const [subName, subShare] of Object.entries(subSegments[segType][segName])) {
+            const subGrowthMult = subSegmentGrowthMultipliers[segType][segName][subName];
+            const subGrowth = segGrowth * subGrowthMult;
+            const subBase = segBase * shareVariation * subShare;
+            parentNode[subName] = generateTimeSeries(subBase, subGrowth, roundFn);
+          }
+          geoData[segType][segName] = parentNode;
+        }
+      }
+    }
+    return geoData;
+  }
+
   // Generate data for each region and country
   for (const [regionName, countries] of Object.entries(regions)) {
     const regionBase = regionBaseValues[regionName] * multiplier;
     const regionGrowth = regionGrowthRates[regionName];
 
     // Region-level data
-    data[regionName] = {};
-    for (const [segType, segments] of Object.entries(segmentTypes)) {
-      data[regionName][segType] = {};
-      for (const [segName, share] of Object.entries(segments)) {
-        const segGrowth = regionGrowth * segmentGrowthMultipliers[segType][segName];
-        const segBase = regionBase * share;
-        data[regionName][segType][segName] = generateTimeSeries(segBase, segGrowth, roundFn);
-      }
-    }
+    data[regionName] = generateSegmentData(regionBase, regionGrowth);
 
     // Add "By Country" for each region
     data[regionName]["By Country"] = {};
     for (const country of countries) {
       const cShare = countryShares[regionName][country];
-      // Use a slight variation of region growth per country
       const countryGrowthVariation = 1 + (seededRandom() - 0.5) * 0.06;
       const countryBase = regionBase * cShare;
       const countryGrowth = regionGrowth * countryGrowthVariation;
@@ -168,17 +240,7 @@ function generateData(isVolume) {
       const countryGrowthVariation = 1 + (seededRandom() - 0.5) * 0.04;
       const countryGrowth = regionGrowth * countryGrowthVariation;
 
-      data[country] = {};
-      for (const [segType, segments] of Object.entries(segmentTypes)) {
-        data[country][segType] = {};
-        for (const [segName, share] of Object.entries(segments)) {
-          const segGrowth = countryGrowth * segmentGrowthMultipliers[segType][segName];
-          const segBase = countryBase * share;
-          // Add slight country-specific variation to segment share
-          const shareVariation = 1 + (seededRandom() - 0.5) * 0.1;
-          data[country][segType][segName] = generateTimeSeries(segBase * shareVariation, segGrowth, roundFn);
-        }
-      }
+      data[country] = generateSegmentData(countryBase, countryGrowth);
     }
   }
 

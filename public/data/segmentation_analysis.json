@@ -1,28 +1,45 @@
 {
   "Global": {
-    "By Type": {
-      "Sub-Normothermic Perfusion (20–34°C)": {},
-      "Warm or Normothermic Perfusion (35–37°C)": {}
+    "By Product Grade": {
+      "Pharmaceutical Grade": {},
+      "Food Grade": {}
     },
-    "By Organ Type": {
-      "Liver": {},
-      "Heart": {},
-      "Lung": {},
-      "Kidney": {},
-      "Others (Pancreas, Small bowel / Intestine, Composite Tissues / Limb Perfusion (emerging use cases))": {}
+    "By Product Type": {
+      "L-Menthol": {},
+      "DL-Menthol": {},
+      "Isomenthol": {},
+      "Neomenthol": {},
+      "Other Menthol Isomers": {}
     },
-    "Application / Use Case": {
-      "Organ Preservation": {},
-      "Viability Assessment": {},
-      "Physiologic Transport": {},
-      "Reconditioning Marginal Organs": {},
-      "Others (Research Use / Protocol development)": {}
+    "By Source": {
+      "Petrochemical-based": {},
+      "Turpentine-based": {},
+      "Bio-synthetic / Fermentation-assisted": {}
+    },
+    "By Form": {
+      "Crystals": {},
+      "Granules / Flakes": {},
+      "Liquid / Melt": {}
     },
     "By End User": {
-      "Hospitals & Clinics": {},
-      "Specialty Clinic/Centers": {},
-      "Transplant Centers": {},
-      "Others (Research Institutes/Centers, Organ Procurement Organizations, etc.)": {}
+      "Pharmaceutical Companies": {},
+      "FMCG Companies": {},
+      "Cosmetic & Personal Care Manufacturers": {},
+      "Food & Beverage Manufacturers": {},
+      "Flavor & Fragrance Companies": {}
+    },
+    "By Distribution Channel": {
+      "B2B": {},
+      "Online": {
+        "Company/Brand-owned Websites": {},
+        "Third-party E-commerce Platforms": {}
+      },
+      "Offline": {
+        "Speciality Chemical Stores": {},
+        "Raw Materials Suppliers": {},
+        "Wholesale Chemical Markets": {},
+        "Others": {}
+      }
     },
     "By Region": {
       "North America": {
