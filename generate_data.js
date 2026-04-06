@@ -17,55 +17,43 @@ const regions = {
 // Menthol market segments
 const segmentTypes = {
   "By Product Grade": {
-    "Pharmaceutical Grade": 0.55,
-    "Food Grade": 0.45
+    "Pharma/Pharmacopeia Grade": 0.45,
+    "Food/Flavor Grade": 0.35,
+    "Fragrance / Cosmetic / Technical Grade": 0.20
   },
   "By Product Type": {
-    "L-Menthol": 0.40,
-    "DL-Menthol": 0.22,
-    "Isomenthol": 0.15,
-    "Neomenthol": 0.13,
-    "Other Menthol Isomers": 0.10
+    "L-Menthol / Levomenthol": 0.45,
+    "DL-Menthol / Racemic Menthol": 0.25,
+    "Isomenthol": 0.13,
+    "Neomenthol": 0.10,
+    "Other Menthol Isomers (Neoisomenthol)": 0.07
   },
   "By Source": {
-    "Petrochemical-based": 0.35,
-    "Turpentine-based": 0.40,
-    "Bio-synthetic / Fermentation-assisted": 0.25
+    "Fossil/Petrochemical-based Synthetic Route": 0.40,
+    "Terpene-based Synthetic Route": 0.42,
+    "Bio-based Synthetic / Renewable-content Route": 0.18
   },
   "By Form": {
-    "Crystals": 0.50,
-    "Granules / Flakes": 0.30,
-    "Liquid / Melt": 0.20
+    "Crystals/Flakes": 0.55,
+    "Pellets/Tablets/Granules": 0.28,
+    "Molten/Liquid Form": 0.17
   },
   "By End User": {
-    "Pharmaceutical Companies": 0.30,
-    "FMCG Companies": 0.25,
-    "Cosmetic & Personal Care Manufacturers": 0.20,
-    "Food & Beverage Manufacturers": 0.15,
+    "Oral Care & Dentifrice Manufacturers": 0.30,
+    "OTC / Cough-Cold / Pharma Manufacturers": 0.25,
+    "Food, Confectionery & Beverage Manufacturers": 0.20,
+    "Personal Care & Cosmetics Manufacturers": 0.15,
     "Flavor & Fragrance Companies": 0.10
   },
   "By Distribution Channel": {
-    "B2B": 0.40,
-    "Online": 0.25,
-    "Offline": 0.35
+    "Direct B2B / Key Account Supply": 0.55,
+    "Authorized Distributors / Ingredient Distributors": 0.30,
+    "Chemical Traders / Spot Procurement Channels": 0.15
   }
 };
 
 // Sub-segments for hierarchical segment types (children with share of parent)
-const subSegments = {
-  "By Distribution Channel": {
-    "Online": {
-      "Company/Brand-owned Websites": 0.45,
-      "Third-party E-commerce Platforms": 0.55
-    },
-    "Offline": {
-      "Speciality Chemical Stores": 0.30,
-      "Raw Materials Suppliers": 0.30,
-      "Wholesale Chemical Markets": 0.25,
-      "Others": 0.15
-    }
-  }
-};
+const subSegments = {};
 
 // Regional base values (USD Million) for 2021 - total menthol market per region
 // Global Menthol market ~$300M in 2021, growing ~12% CAGR
@@ -98,55 +86,43 @@ const regionGrowthRates = {
 // Segment-specific growth multipliers (relative to regional base CAGR)
 const segmentGrowthMultipliers = {
   "By Product Grade": {
-    "Pharmaceutical Grade": 1.08,
-    "Food Grade": 0.93
+    "Pharma/Pharmacopeia Grade": 1.10,
+    "Food/Flavor Grade": 1.00,
+    "Fragrance / Cosmetic / Technical Grade": 0.95
   },
   "By Product Type": {
-    "L-Menthol": 1.05,
-    "DL-Menthol": 0.95,
-    "Isomenthol": 1.10,
-    "Neomenthol": 1.02,
-    "Other Menthol Isomers": 0.90
+    "L-Menthol / Levomenthol": 1.08,
+    "DL-Menthol / Racemic Menthol": 0.95,
+    "Isomenthol": 1.05,
+    "Neomenthol": 1.00,
+    "Other Menthol Isomers (Neoisomenthol)": 0.90
   },
   "By Source": {
-    "Petrochemical-based": 0.88,
-    "Turpentine-based": 0.95,
-    "Bio-synthetic / Fermentation-assisted": 1.25
+    "Fossil/Petrochemical-based Synthetic Route": 0.88,
+    "Terpene-based Synthetic Route": 1.00,
+    "Bio-based Synthetic / Renewable-content Route": 1.25
   },
   "By Form": {
-    "Crystals": 0.97,
-    "Granules / Flakes": 1.05,
-    "Liquid / Melt": 1.12
+    "Crystals/Flakes": 0.98,
+    "Pellets/Tablets/Granules": 1.08,
+    "Molten/Liquid Form": 1.05
   },
   "By End User": {
-    "Pharmaceutical Companies": 1.10,
-    "FMCG Companies": 1.05,
-    "Cosmetic & Personal Care Manufacturers": 1.15,
-    "Food & Beverage Manufacturers": 0.95,
-    "Flavor & Fragrance Companies": 1.00
+    "Oral Care & Dentifrice Manufacturers": 1.05,
+    "OTC / Cough-Cold / Pharma Manufacturers": 1.10,
+    "Food, Confectionery & Beverage Manufacturers": 1.00,
+    "Personal Care & Cosmetics Manufacturers": 1.12,
+    "Flavor & Fragrance Companies": 1.02
   },
   "By Distribution Channel": {
-    "B2B": 0.92,
-    "Online": 1.20,
-    "Offline": 0.95
+    "Direct B2B / Key Account Supply": 1.05,
+    "Authorized Distributors / Ingredient Distributors": 1.00,
+    "Chemical Traders / Spot Procurement Channels": 0.92
   }
 };
 
 // Sub-segment growth multipliers (relative to parent segment growth)
-const subSegmentGrowthMultipliers = {
-  "By Distribution Channel": {
-    "Online": {
-      "Company/Brand-owned Websites": 1.10,
-      "Third-party E-commerce Platforms": 1.15
-    },
-    "Offline": {
-      "Speciality Chemical Stores": 0.95,
-      "Raw Materials Suppliers": 1.00,
-      "Wholesale Chemical Markets": 0.92,
-      "Others": 1.05
-    }
-  }
-};
+const subSegmentGrowthMultipliers = {};
 
 // Volume multiplier: units per USD Million (rough: ~500 units per $1M for perfusion devices)
 const volumePerMillionUSD = 480;

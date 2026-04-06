@@ -1,45 +1,38 @@
 {
   "Global": {
     "By Product Grade": {
-      "Pharmaceutical Grade": {},
-      "Food Grade": {}
+      "Pharma/Pharmacopeia Grade": {},
+      "Food/Flavor Grade": {},
+      "Fragrance / Cosmetic / Technical Grade": {}
     },
     "By Product Type": {
-      "L-Menthol": {},
-      "DL-Menthol": {},
+      "L-Menthol / Levomenthol": {},
+      "DL-Menthol / Racemic Menthol": {},
       "Isomenthol": {},
       "Neomenthol": {},
-      "Other Menthol Isomers": {}
+      "Other Menthol Isomers (Neoisomenthol)": {}
     },
     "By Source": {
-      "Petrochemical-based": {},
-      "Turpentine-based": {},
-      "Bio-synthetic / Fermentation-assisted": {}
+      "Fossil/Petrochemical-based Synthetic Route": {},
+      "Terpene-based Synthetic Route": {},
+      "Bio-based Synthetic / Renewable-content Route": {}
     },
     "By Form": {
-      "Crystals": {},
-      "Granules / Flakes": {},
-      "Liquid / Melt": {}
+      "Crystals/Flakes": {},
+      "Pellets/Tablets/Granules": {},
+      "Molten/Liquid Form": {}
     },
     "By End User": {
-      "Pharmaceutical Companies": {},
-      "FMCG Companies": {},
-      "Cosmetic & Personal Care Manufacturers": {},
-      "Food & Beverage Manufacturers": {},
+      "Oral Care & Dentifrice Manufacturers": {},
+      "OTC / Cough-Cold / Pharma Manufacturers": {},
+      "Food, Confectionery & Beverage Manufacturers": {},
+      "Personal Care & Cosmetics Manufacturers": {},
       "Flavor & Fragrance Companies": {}
     },
     "By Distribution Channel": {
-      "B2B": {},
-      "Online": {
-        "Company/Brand-owned Websites": {},
-        "Third-party E-commerce Platforms": {}
-      },
-      "Offline": {
-        "Speciality Chemical Stores": {},
-        "Raw Materials Suppliers": {},
-        "Wholesale Chemical Markets": {},
-        "Others": {}
-      }
+      "Direct B2B / Key Account Supply": {},
+      "Authorized Distributors / Ingredient Distributors": {},
+      "Chemical Traders / Spot Procurement Channels": {}
     },
     "By Region": {
       "North America": {
